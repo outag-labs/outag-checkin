@@ -1,0 +1,32 @@
+[package]
+name = "outag-checkin"
+version = "0.1.0"
+edition = "2021"
+license = "UNLICENSED"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+name = "outag_checkin"
+
+[features]
+# The network a record names. A build serves one network only, so a record made for devnet can never settle on mainnet.
+default = ["devnet"]
+mainnet = []
+devnet = []
+localnet = []
+
+[dependencies]
+pinocchio = { version = "=0.12.0", default-features = false, features = ["cpi", "copy"] }
+pinocchio-system = { version = "=0.7.1", default-features = false }
+solana-define-syscall = "5.4.0"
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+overflow-checks = true
+strip = true
+
+[workspace]
